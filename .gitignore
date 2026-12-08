@@ -1,0 +1,21 @@
+﻿node_modules/
+.pnpm-store/
+
+# 研究数据与运行产物不进版本库
+DSH-Workbenches/
+tmp-*/
+*.tmp-*
+*.log
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+_preview.html
+_preview-dark.html
+
+
+# 命令行冒烟用的临时数据根
+.tmp-cli/
+

@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: 单元测试
+        run: node --test tests/ssw.test.mjs tests/panel.test.mjs
+      - name: 插件入口可加载
+        run: node -e "import('./index.js').then(m => { if (typeof m.apply !== 'function') process.exit(1); console.log('apply ok'); })"
+      - name: 清单字段完整
+        run: node -e "const p=require('./package.json'); const need=['name','version','dsh','exports','files','license']; const miss=need.filter(k=>!p[k]); if(miss.length){console.error('missing',miss);process.exit(1)} if(!p.dsh.bundle.patch) process.exit(1); console.log('manifest ok');"
+      - name: 命令行可用
+        run: node tools/cli.mjs status --data-root ./.tmp-cli
+      - name: README 配图齐全
+        run: node -e "const fs=require('fs'),t=fs.readFileSync('README.md','utf8');const m=[...t.matchAll(/docs\/assets\/([a-z]+-[a-z]+)\.png/g)].map(x=>x[1]);const miss=m.filter(n=>!fs.existsSync('docs/assets/'+n+'.png'));if(miss.length){console.error('missing',miss);process.exit(1)}console.log('images ok',m.length);"
+

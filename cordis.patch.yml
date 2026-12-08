@@ -1,0 +1,4 @@
+- insert:
+    - id: social-science-workbench
+      name: '@local/dsh-social-science-workbench'
+      config: {}

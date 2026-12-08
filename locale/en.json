@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Philosophy and social science research workbench",
+    "description": "Build a shared project boundary for wiki compilation, theory comparison, qualitative coding, real OLS/Logit estimation, and agent-based simulation, with source locators and a run ledger.",
+    "detail": "docs/DETAIL.md"
+  }
+}

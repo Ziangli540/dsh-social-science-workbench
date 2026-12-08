@@ -1,0 +1,56 @@
+{
+  "name": "@local/dsh-social-science-workbench",
+  "version": "0.1.0",
+  "description": "哲学社会科学研究工作台：项目、来源与证据契约，Wiki 编译与审计，理论比较，质性编码，OLS/Logit 实算与 ABM 仿真。DeepSeek Harness 独立插件 Bundle。",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src",
+    "schemas",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-bundle",
+    "research",
+    "social-science",
+    "qualitative-coding",
+    "wiki",
+    "ols",
+    "logit",
+    "agent-based-model"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/ssw.test.mjs tests/panel.test.mjs"
+  }
+}
+
